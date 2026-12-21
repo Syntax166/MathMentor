@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MathMentor | Primary School Math Tutoring Expert System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<style>
+:root{--bg:#f2f8ff;--card:#fff;--ink:#1c2b4a;--mute:#5d6f8f;--line:#d9e5f5;--pri:#2f80ed;--pri-s:#e4efff;--sun:#ffc93c;--sun-s:#fff5d6;--mint:#22b573;--mint-s:#dff6ea;--coral:#ff6f59;--coral-s:#ffe6e0;--rod:#2f80ed;--cube:#f5a623;--flat:#7c5cff;--abox-bg:#ffffff;--abox-bd:#2f80ed;--abox-opt-bg:#f7fbff;--abox-opt-bd:#9bbff5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2e;--card:#172641;--ink:#eaf1ff;--mute:#9db0d3;--line:#2a3d62;--pri:#6aa8ff;--pri-s:#1c3358;--sun:#ffd04f;--sun-s:#3b3115;--mint:#4fd69a;--mint-s:#17372b;--coral:#ff907d;--coral-s:#3e2420;--rod:#5da0ff;--cube:#ffc23d;--flat:#9b82ff;--abox-bg:#1e355c;--abox-bd:#7ab4ff;--abox-opt-bg:#182a49;--abox-opt-bd:#4b6fa8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a2e;--card:#172641;--ink:#eaf1ff;--mute:#9db0d3;--line:#2a3d62;--pri:#6aa8ff;--pri-s:#1c3358;--sun:#ffd04f;--sun-s:#3b3115;--mint:#4fd69a;--mint-s:#17372b;--coral:#ff907d;--coral-s:#3e2420;--rod:#5da0ff;--cube:#ffc23d;--flat:#9b82ff;--abox-bg:#1e355c;--abox-bd:#7ab4ff;--abox-opt-bg:#182a49;--abox-opt-bd:#4b6fa8;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(color-mix(in srgb,var(--pri) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pri) 9%,transparent) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;margin:0;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{background:var(--card);border-bottom:2px solid var(--line);position:sticky;top:0;z-index:20}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 22px Fredoka,sans-serif}
+.brand i{width:38px;height:38px;border-radius:12px;background:var(--pri);color:#fff;display:grid;place-items:center;font-style:normal;font-size:22px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap;align-items:center}
+nav li{text-align:center}
+nav a.l{display:block;padding:7px 14px;border-radius:20px;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+nav a.l:hover{color:var(--pri)}
+nav a.l[aria-current="page"]{background:var(--pri-s);color:var(--pri)}
+.navright{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.userbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.userpill{background:var(--pri-s);color:var(--pri);padding:6px 13px;border-radius:20px;font-weight:700;font-size:14px;white-space:nowrap}
+.navbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.navbtn:hover{border-color:var(--pri);color:var(--pri)}
+.themebtn{width:38px;height:38px;padding:0;justify-content:center;border-radius:12px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.hero{text-align:center;padding:42px 0 10px;position:relative}.hero>*:not(.sym){position:relative}.sym{position:absolute;inset:0;pointer-events:none}.sym span{position:absolute;font:700 46px Fredoka,sans-serif;color:var(--pri);opacity:.18}@media(max-width:700px){.sym{display:none}}
+.mascot{width:112px;height:112px;margin:0 auto 14px;border-radius:50%;background:var(--sun-s);border:4px solid var(--sun);display:grid;place-items:center;font-size:62px}
+.hero h1{font-size:clamp(34px,6vw,54px)}
+.hero p{color:var(--mute);max-width:56ch;margin:12px auto 0;text-align:center}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 14px}
+@media(max-width:780px){.menu{grid-template-columns:1fr}}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:6px;border-radius:22px;padding:26px 22px;text-align:center;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .e{width:72px;height:72px;border-radius:20px;margin:0 auto 12px;display:grid;place-items:center;font:700 44px Fredoka,sans-serif;color:#fff}
+.tile h2{font-size:23px;margin-bottom:6px}
+.tile p{color:var(--mute);font-size:15px;text-align:center}
+.t1{border-color:var(--pri)}.t2{border-color:var(--mint)}.t3{border-color:var(--sun)}.t1 .e{background:var(--pri)}.t2 .e{background:var(--mint)}.t3 .e{background:var(--sun);color:#1c2b4a}
+.strip{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 40px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:5px 14px;font-weight:700;font-size:14px;color:var(--mute)}
+.pagehead{padding:24px 0 8px}.pagehead h1{font-size:clamp(26px,4vw,36px)}.pagehead p{color:var(--mute);margin-top:6px;max-width:70ch}
+.status{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 18px;margin:14px 0}
+.stat{font:700 20px Fredoka,sans-serif}.stat small{font:600 13px Nunito;color:var(--mute);margin-left:4px}
+.prog{flex:1;min-width:180px}.prog .bar{height:18px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),var(--line) calc(10% - 2px) 10%),var(--pri-s);border-radius:6px}.prog .bar b{border-radius:6px}.prog small{color:var(--mute);font-weight:700;font-size:13px;display:block;margin-bottom:3px}
+.bar{height:14px;background:var(--pri-s);border-radius:10px;overflow:hidden}.bar b{display:block;height:100%;background:var(--mint);border-radius:10px;width:0;transition:width .4s}
+.badges{display:flex;gap:6px}.badge{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--pri-s);color:var(--mute);opacity:.55;font:700 22px Fredoka,sans-serif}.badge.on{opacity:1;background:var(--sun);color:#1c2b4a}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 6px;align-items:center}
+.pick button{padding:10px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Fredoka,sans-serif;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.pick .sep{width:2px;height:28px;background:var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px;align-items:start}
+@media(max-width:840px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;margin-bottom:0}
+.card h2{font-size:20px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.row h2{margin:0}
+.link{background:none;border:0;color:var(--pri);font:700 15px Nunito;cursor:pointer;padding:4px 6px}.link:hover{text-decoration:underline}
+
+/* papan pengiraan bentuk lazim */
+.board{background-color:var(--card);background-image:linear-gradient(color-mix(in srgb,var(--pri) 18%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pri) 18%,transparent) 1px,transparent 1px);background-size:24px 24px;border:2px solid var(--pri);border-radius:16px;padding:20px 14px;display:flex;justify-content:center;overflow-x:auto}
+.colgrid{display:grid;column-gap:10px;row-gap:5px;align-items:center;justify-items:center}
+.pv{font:700 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:2px 6px;border-radius:6px}
+.pv.ones{background:var(--pri-s);color:var(--pri)}
+.cbox{width:clamp(42px,10vw,50px);height:32px;border:2px dashed var(--coral);border-radius:9px;background:color-mix(in srgb,var(--coral-s) 80%,var(--card));color:var(--coral);font:700 17px Fredoka,monospace;text-align:center;padding:0}
+.cbox::placeholder{color:var(--coral);opacity:.6;font-size:10px;font-family:Nunito,sans-serif;text-transform:uppercase}
+.cbox:focus{border-style:solid;background:var(--card)}
+.cbox.borrow{border-color:var(--sun);background:color-mix(in srgb,var(--sun-s) 80%,var(--card));color:var(--ink)}
+.cbox.borrow::placeholder{color:var(--mute);opacity:.7}
+.dig{font:700 clamp(34px,8vw,44px)/1.1 Fredoka,monospace;color:var(--ink);width:clamp(48px,11vw,58px);text-align:center;user-select:none}
+.topdig{position:relative;border:2px solid transparent;background:transparent;padding:0;cursor:pointer;border-radius:10px;transition:background .15s,border-color .15s}
+.topdig:hover{background:color-mix(in srgb,var(--coral) 18%,transparent);border-color:color-mix(in srgb,var(--coral) 40%,transparent)}
+.topdig.crossed{color:var(--mute);opacity:.6}
+.topdig.crossed::after{content:"";position:absolute;left:14%;right:14%;top:50%;height:4px;background:var(--coral);border-radius:4px;transform:rotate(-38deg);pointer-events:none}
+.opcell{font:700 clamp(32px,7vw,42px)/1 Fredoka,monospace;color:var(--coral);width:32px;text-align:center;user-select:none}
+.divline{grid-column:1 / -1;width:100%;height:4px;background:var(--ink);border-radius:4px;margin:4px 0 8px}
+.abox{width:clamp(48px,11vw,58px);height:clamp(52px,12vw,60px);border-radius:13px;border:3px solid var(--abox-bd);background:var(--abox-bg);color:var(--ink);font:700 clamp(28px,7vw,34px) Fredoka,monospace;text-align:center;padding:0;box-shadow:0 3px 10px -4px color-mix(in srgb,var(--pri) 35%,transparent);transition:border-color .15s,box-shadow .15s,background .15s}
+.abox:focus{border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 28%,transparent)}
+.abox.opt{border-style:dashed;border-color:var(--abox-opt-bd);background:var(--abox-opt-bg);box-shadow:none}
+.abox.opt:focus,.abox.opt.filled{border-style:solid;border-color:var(--abox-bd);background:var(--abox-bg)}
+.divwrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px}
+.divgrid{display:grid;column-gap:10px;row-gap:6px;align-items:center;justify-items:center}
+.divdsr{font:700 clamp(34px,8vw,44px)/1 Fredoka,monospace;color:var(--coral);padding-right:10px;user-select:none}
+.divroof{grid-column:2 / -1;width:100%;display:grid;column-gap:10px;border-top:4px solid var(--ink);border-left:4px solid var(--ink);border-top-left-radius:10px;padding:8px 8px 2px 10px;justify-items:center}
+.ansrow{display:flex;gap:10px;margin-top:16px;align-items:center}
+.ansrow .btn{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:14px;border:0;border-bottom:5px solid rgba(0,0,0,.2);background:var(--mint);color:#fff;font:700 18px Fredoka,sans-serif;cursor:pointer;text-decoration:none}
+.btn:active{transform:translateY(2px)}
+.btn.pri{background:var(--pri)}
+.btn.sm{padding:6px 14px;font-size:14px;border-bottom-width:3px;border-radius:10px}
+.btn.ghost{background:var(--card);color:var(--mute);border:2px solid var(--line);border-bottom-width:4px;flex:0 0 auto;padding:9px 16px;font-size:15px}
+.btn.ghost:hover{border-color:var(--pri);color:var(--pri)}
+.hint{color:var(--mute);font-size:14.5px;margin-top:12px}
+
+/* panel soalan custom & preset demo */
+.custombox{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--pri-s);display:flex;flex-direction:column;gap:10px}
+.customrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.customrow input{width:88px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Fredoka,sans-serif;text-align:center}
+.customrow span{font:700 18px Fredoka,sans-serif;color:var(--pri)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.presets small{font-weight:700;font-size:12px;color:var(--mute)}
+.presetbtn{padding:4px 10px;border-radius:9px;border:1.5px solid var(--pri);background:var(--card);color:var(--pri);font:700 12.5px Nunito,sans-serif;cursor:pointer}
+.presetbtn:hover{background:var(--pri);color:#fff}
+
+/* kotak feedback, langkah kerja & trace */
+.say{display:flex;gap:12px;align-items:flex-start}
+.say .m{flex:none;width:58px;height:58px;border-radius:50%;background:var(--sun-s);border:3px solid var(--sun);display:grid;place-items:center;font-size:32px}
+.fb{flex:1;border-radius:16px;padding:14px 18px;background:var(--pri-s);min-height:100px}
+.fb.ok{background:var(--mint-s)}.fb.fix{background:var(--sun-s)}.fb.review{background:var(--coral-s)}
+.fb b.t{display:block;font:700 19px Fredoka,sans-serif;margin-bottom:4px}
+.rulepill{display:inline-block;margin-bottom:6px;padding:2px 10px;border-radius:999px;background:var(--card);border:2px solid var(--sun);color:var(--ink);font:700 12px Nunito,sans-serif}
+.fb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.drawers{display:grid;gap:8px;margin-top:12px}
+details.drawer{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
+details.drawer summary{cursor:pointer;font-weight:700;color:var(--pri);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.drawer summary::-webkit-details-marker{display:none}
+details.drawer summary::after{content:"▾";font-size:13px;transition:transform .15s}
+details.drawer[open] summary::after{transform:rotate(180deg)}
+.steplist{margin:8px 0 2px;padding-left:20px;display:grid;gap:5px;color:var(--ink)}
+.minitrace{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:5px}
+.minitrace li{font-size:13px;padding:5px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg)}
+.minitrace li.fired{border-color:var(--sun);background:var(--sun-s)}
+.minitrace li.hit{border-color:var(--mint);background:var(--mint-s)}
+.minitrace li.skip{opacity:.55}
+.minitrace code{font:700 11.5px Nunito,monospace;background:var(--pri-s);color:var(--pri);padding:1px 6px;border-radius:6px;margin-right:6px}
+.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.tile,.bar b{transition:none}}
+
+/* paparan blok Base-10 & regrouping */
+.b10-wrap{margin-top:14px;display:grid;gap:10px}
+.regroup-card{background:var(--bg);border:2px solid var(--sun);border-radius:14px;padding:12px 14px}
+.regroup-title{font:700 13.5px Fredoka,sans-serif;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.regroup-flow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 0}
+.regroup-side{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%}
+.regroup-side small{font:700 12.5px Nunito,sans-serif;color:var(--mute);text-align:center}
+.regroup-arrow{font:700 20px/1 Fredoka,sans-serif;color:var(--coral)}
+.bundle{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:6px 8px;border-radius:10px;border:2px dashed var(--coral);background:color-mix(in srgb,var(--coral-s) 65%,var(--card))}
+.bundle.gold{border-color:var(--sun);background:color-mix(in srgb,var(--sun-s) 65%,var(--card))}
+.bundle-cubes{display:grid;grid-template-columns:repeat(5,11px);gap:3px}
+.pv-mat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:520px){.pv-mat{grid-template-columns:1fr}}
+.pv-col{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 10px 8px;display:flex;flex-direction:column;justify-content:space-between;min-height:118px}
+.pv-col-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font:700 11px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);margin-bottom:8px}
+.pv-col-head b{font-family:Fredoka,sans-serif;font-size:11.5px}
+.pv-col.h .pv-col-head b{color:var(--flat)}
+.pv-col.t .pv-col-head b{color:var(--rod)}
+.pv-col.o .pv-col-head b{color:var(--cube)}
+.pv-shapes{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-end;min-height:60px}
+.pv-math{margin-top:8px;padding-top:6px;border-top:1.5px dashed var(--line);font:700 12.5px Fredoka,monospace;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.pv-math > span:first-child{white-space:nowrap}
+.pv-tag{font:700 10.5px Nunito,sans-serif;padding:2px 7px;border-radius:6px;background:var(--coral-s);color:var(--coral);white-space:nowrap}
+/* saiz blok Base-10: flat=100, rod=10, cube=1 */
+.flat{width:50px;height:50px;border-radius:5px;border:1.5px solid rgba(0,0,0,.22);background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 4px,rgba(0,0,0,.15) 4px 5px),repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 4px,rgba(0,0,0,.15) 4px 5px),var(--flat);position:relative;flex:none}
+.rod{width:11px;height:50px;border-radius:3px;border:1.5px solid rgba(0,0,0,.22);background:repeating-linear-gradient(0deg,var(--rod) 0 4px,rgba(255,255,255,.6) 4px 5px);position:relative;flex:none}
+.cube{width:11px;height:11px;border-radius:3px;border:1.5px solid rgba(0,0,0,.22);background:var(--cube);flex:none}
+.cubes{display:grid;grid-template-columns:repeat(5,11px);gap:4px}
+.carried{box-shadow:0 0 0 2.5px var(--coral),0 0 10px color-mix(in srgb,var(--coral) 55%,transparent);filter:brightness(1.12)}
+.ghost-blk{opacity:.48;border-style:dashed;border-color:var(--coral)}
+.ghost-blk::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:3px;background:var(--coral);transform:rotate(-35deg);border-radius:2px}
+.b10-expanded{text-align:center;font:700 14px Fredoka,monospace;color:var(--pri);background:var(--pri-s);padding:6px 10px;border-radius:10px}
+.cap{color:var(--mute);font-size:14px;font-weight:600;margin-top:4px}
+
+/* senarai 5 cubaan terkini murid */
+.recent-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+.recent-item{padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:13.5px}
+.recent-item .rq{font:700 16px Fredoka,monospace;color:var(--ink)}
+.recent-item .rmeta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:12.5px}
+.rbadge{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;font-size:11.5px}
+.rbadge.ok{background:var(--mint-s);color:var(--mint)}
+.rbadge.fix{background:var(--sun-s);color:var(--ink);border:1px solid var(--sun)}
+.rbadge.rev{background:var(--coral-s);color:var(--coral)}
+
+/* dashboard cikgu & carta */
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+@media(max-width:700px){.sum{grid-template-columns:1fr 1fr}}
+.sum .card{text-align:center;padding:16px}.sum b{display:block;font:700 32px Fredoka,sans-serif;color:var(--pri)}.sum span{color:var(--mute);font-size:14px;font-weight:700}
+.charts-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:18px;margin-top:18px}
+@media(max-width:860px){.charts-grid{grid-template-columns:1fr}}
+.chart-wrap{position:relative;height:255px;width:100%}
+.searchbox{padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Nunito,sans-serif;width:210px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 10px;border-bottom:2px solid var(--line)}th{text-align:left;color:var(--mute)}td{text-align:left}
+.wide{overflow-x:auto}
+.empty{color:var(--mute);font-size:15px}
+.kb{display:grid;gap:8px;list-style:none;margin:0;padding:0}.kb li{border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-size:15px}.kb li.fired{border-color:var(--sun);background:var(--sun-s)}.kb li.hit{border-color:var(--mint);background:var(--mint-s)}.kb li.skip{opacity:.5}.kb code{font:700 12px Nunito;background:var(--pri-s);color:var(--pri);padding:2px 8px;border-radius:8px;margin-right:8px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s;list-style:none;padding:0;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;border-top:4px solid var(--pri);padding-top:10px;font-size:15px;color:var(--mute)}.steps li:before{content:counter(s);display:block;font:700 24px Fredoka;color:var(--pri)}.steps b{color:var(--ink);display:block}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+@media(max-width:900px){.people{grid-template-columns:1fr 1fr}}@media(max-width:520px){.people{grid-template-columns:1fr}}
+.person{text-align:center}.person .av{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:700 28px Fredoka;color:#fff}
+.person h3{font-size:16px}.person p{text-align:center;color:var(--mute);font-size:14px;margin-top:4px}
+.authwrap{max-width:480px;margin:28px auto 12px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--mute);font:700 16px Fredoka,sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;font-size:14px;color:var(--mute);margin-bottom:4px}
+.field input,.field select{width:100%;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Nunito,sans-serif}
+.alert{padding:10px 14px;border-radius:12px;background:var(--coral-s);color:var(--ink);font-weight:700;font-size:14px;margin-bottom:12px}
+.demobox{margin-top:16px;padding:14px;border-radius:14px;background:var(--pri-s);font-size:14px}
+.demobox b{display:block;margin-bottom:6px;color:var(--pri)}
+.demobtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.demobtns button{padding:6px 12px;border-radius:10px;border:2px solid var(--pri);background:var(--card);color:var(--pri);font:700 13px Nunito,sans-serif;cursor:pointer}
+.demobtns button:hover{background:var(--pri);color:#fff}
+.revrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.revrow input{padding:5px 8px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Nunito,sans-serif;width:150px}
+.tagok{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--mint-s);color:var(--mint);font-weight:700;font-size:13px}
+.navbtn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.navbtn.pri:hover{filter:brightness(1.08);color:#fff}
+.authswitch{text-align:center;margin-top:12px;font-size:14px;color:var(--mute)}
+/* paparan jadual database SQLite */
+#dbSection{scroll-margin-top:84px}
+.dbtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dbtab{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--mute);font:700 14.5px Fredoka,monospace;cursor:pointer}
+.dbtab[aria-selected="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.dbcnt{padding:1px 8px;border-radius:999px;font:700 12px Nunito,sans-serif;background:rgba(0,0,0,.12)}
+.dbtab[aria-selected="false"] .dbcnt{background:var(--pri-s);color:var(--pri)}
+.dbmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;border-radius:12px;background:var(--pri-s);font-size:13.5px;margin-bottom:12px;color:var(--ink)}
+.dbmeta code{font:700 12px Nunito,monospace;background:var(--card);color:var(--pri);padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.dbscroll{overflow:auto;max-height:360px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.dbscroll table{font-size:13.5px;min-width:680px}
+.dbscroll thead th{position:sticky;top:0;background:var(--bg);z-index:2;font-size:12px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.dbscroll tbody tr:hover{background:color-mix(in srgb,var(--pri-s) 45%,transparent)}
+.dbscroll td{white-space:nowrap}
+.dbcode{font:700 12px Nunito,monospace;background:var(--bg);border:1px solid var(--line);padding:2px 7px;border-radius:7px;color:var(--mute)}
+.rolepill{display:inline-block;padding:2px 9px;border-radius:999px;font:700 12px Nunito,sans-serif;text-transform:capitalize}
+.rolepill.teacher{background:var(--sun-s);color:var(--ink);border:1px solid var(--sun)}
+.rolepill.student{background:var(--pri-s);color:var(--pri)}
+section{margin-top:18px}
+footer{color:var(--mute);font-size:14px;padding:30px 0 40px;text-align:center}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><i>∑</i>MathMentor</a>
+  <ul id="nav">
+    <li><a class="l" href="#">Home</a></li>
+    <li><a class="l" href="#student">Student</a></li>
+    <li><a class="l" href="#teacher">Teacher</a></li>
+    <li><a class="l" href="#team">Our team</a></li>
+  </ul>
+  <div class="navright">
+    <button class="navbtn themebtn" id="themeToggle" type="button" title="Switch light / dark theme" aria-label="Switch light or dark theme"></button>
+    <div class="userbar" id="userbar">
+      <a class="navbtn" href="#login">Log in</a>
+      <a class="navbtn pri" href="#signup">Sign up</a>
+    </div>
+  </div>
+</div></nav>
+
+<main class="wrap">
+<!-- paparan menu utama -->
+<div id="v-menu">
+  <div class="hero">
+    <div class="sym" aria-hidden="true"><span style="left:4%;top:40px">+</span><span style="left:15%;top:200px">π</span><span style="left:27%;top:8px">÷</span><span style="right:22%;top:14px">=</span><span style="right:6%;top:46px">×</span><span style="right:14%;top:200px">√</span></div>
+    <div class="mascot">🦉</div>
+    <h1>Hi, I’m MathMentor!</h1>
+    <p>I’m your friendly math helper. I look at your working, find where it went wrong using expert teacher rules, and show you how to fix it step by step with colourful Base-10 blocks.</p>
+  </div>
+  <div class="menu">
+    <a class="tile t1" href="#student"><span class="e">+</span><h2>I’m a Student</h2><p>Solve fun questions, collect stars, and win badges.</p></a>
+    <a class="tile t2" href="#teacher"><span class="e">%</span><h2>I’m a Teacher</h2><p>See class progress, charts, common mistakes, and answers to review.</p></a>
+    <a class="tile t3" href="#team"><span class="e">=</span><h2>Meet the Team</h2><p>The students who built this expert system.</p></a>
+  </div>
+  <div class="strip">
+    <span class="chip">Ages 7 to 9</span>
+    <span class="chip">Add, take away, times, and share</span>
+    <span class="chip">14 Expert IF–THEN Rules</span>
+    <span class="chip">Step-by-step Base-10 hints</span>
+  </div>
+</div>
+
+<!-- paparan login & daftar -->
+<div id="v-login" hidden>
+  <div class="authwrap">
+    <div class="card">
+      <div style="text-align:center;margin-bottom:14px">
+        <div class="mascot" style="width:74px;height:74px;font-size:40px;margin-bottom:8px">🦉</div>
+        <h2 style="font-size:26px">Welcome to MathMentor</h2>
+        <p class="cap" id="loginPrompt" style="text-align:center;margin-top:4px">Sign in with your Student ID or Teacher account.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button id="tabLogin" aria-selected="true" type="button">Log in</button>
+        <button id="tabReg" aria-selected="false" type="button">Sign up</button>
+      </div>
+      <div id="authErr" class="alert" hidden></div>
+
+      <form id="loginForm">
+        <div class="field"><label for="lUser">Username / ID</label><input id="lUser" autocomplete="username" required placeholder="e.g. aisyah or cikgu"></div>
+        <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
+        <button class="btn pri" type="submit" style="width:100%">Log in</button>
+        <p class="authswitch">New student? <button type="button" class="link" id="goSignup">Create an account</button></p>
+      </form>
+
+      <form id="regForm" hidden>
+        <div class="field"><label for="rName">Full name</label><input id="rName" required placeholder="e.g. Adam Danish"></div>
+        <div class="field"><label for="rUser">Choose a username</label><input id="rUser" required placeholder="e.g. adam123"></div>
+        <div class="field"><label for="rPass">Choose a password</label><input id="rPass" type="password" required placeholder="At least 4 characters"></div>
+        <div class="field"><label for="rLevel">Starting level</label>
+          <select id="rLevel">
+            <option value="1">Level 1 (Numbers up to 30)</option>
+            <option value="2">Level 2 (Numbers up to 99)</option>
+            <option value="3">Level 3 (Numbers up to 999)</option>
+          </select>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Sign up &amp; start!</button>
+        <p class="authswitch">Already have an account? <button type="button" class="link" id="goLogin">Log in here</button></p>
+      </form>
+
+      <div class="demobox">
+        <b>Quick demo logins (saved in SQLite):</b>
+        <span>Student: <code>demo</code> / <code>student123</code> (fresh 0-star) · <code>aisyah</code> / <code>student123</code><br>Teacher: <code>cikgu</code> / <code>teacher123</code></span>
+        <div class="demobtns">
+          <button type="button" data-demo="demo|student123">Fill Demo Student</button>
+          <button type="button" data-demo="aisyah|student123">Fill Aisyah</button>
+          <button type="button" data-demo="cikgu|teacher123">Fill Teacher</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- paparan murid -->
+<div id="v-student" hidden>
+  <div class="pagehead">
+    <h1 id="studentGreet">Practise maths!</h1>
+    <p>Level 1 uses numbers up to 30, Level 2 up to 99, and Level 3 up to 999. Pick a level and a topic, fill in the boxes from the Ones column on the right, then press Check it.</p>
+  </div>
+  <div class="status">
+    <div class="stat"><span style="color:var(--sun)">★</span> <span id="stars">0</span><small>stars</small></div>
+    <div class="stat"><span style="color:var(--coral)">↗</span> <span id="streak">0</span><small>in a row</small></div>
+    <div class="prog"><small id="progtxt">Collect 3 stars to win your first badge</small><div class="bar"><b id="progbar"></b></div></div>
+    <div class="badges" id="badges" aria-label="Badges"></div>
+  </div>
+  <div class="pick" role="group" aria-label="Standard">
+    <button data-lv="1" aria-pressed="true" type="button">Level 1</button>
+    <button data-lv="2" aria-pressed="false" type="button">Level 2</button>
+    <button data-lv="3" aria-pressed="false" type="button">Level 3</button>
+    <span class="sep"></span>
+    <button data-op="+" aria-pressed="true" type="button">+ Add</button>
+    <button data-op="-" aria-pressed="false" type="button">− Take away</button>
+    <button data-op="×" aria-pressed="false" type="button">× Times</button>
+    <button data-op="÷" aria-pressed="false" type="button">÷ Share</button>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row">
+        <h2>Your working</h2>
+        <span>
+          <button class="link" id="newQ" type="button">New question</button>
+          <button class="link" id="mistake" type="button">Show common mistake</button>
+          <button class="link" id="toggleCustom" type="button">Custom</button>
+        </span>
+      </div>
+      <div class="board" id="board"></div>
+      <div id="customBox" class="custombox" hidden>
+        <div class="customrow">
+          <input id="custA" type="number" placeholder="A" aria-label="First number">
+          <span id="custOp">+</span>
+          <input id="custB" type="number" placeholder="B" aria-label="Second number">
+          <button class="btn pri sm" id="applyCustom" type="button">Use problem</button>
+        </div>
+        <div class="presets">
+          <small>Quick demo presets:</small>
+          <button class="presetbtn" type="button" data-preset="+|27|15|2">27 + 15 (Carry)</button>
+          <button class="presetbtn" type="button" data-preset="-|52|18|2">52 − 18 (Borrow)</button>
+          <button class="presetbtn" type="button" data-preset="-|305|128|3">305 − 128 (Zero Borrow)</button>
+          <button class="presetbtn" type="button" data-preset="+|24|5|1">24 + 5 (Align)</button>
+          <button class="presetbtn" type="button" data-preset="÷|24|0|1">24 ÷ 0 (Zero Rule)</button>
+        </div>
+      </div>
+      <div class="ansrow">
+        <button class="btn" id="check" type="button">Check it!</button>
+        <button class="btn ghost" id="clearBoxes" type="button">Clear boxes</button>
+      </div>
+      <p class="hint" id="hintline"></p>
+    </div>
+    <div class="card">
+      <div class="row"><h2>MathMentor says</h2></div>
+      <div class="say"><div class="m">🦉</div><div class="fb" id="fb"><b class="t">Ready when you are!</b><p>Fill in the digit boxes on the board and press Check it. If it isn’t right, I’ll help you step by step.</p></div></div>
+      <div class="b10-wrap" id="blocks"></div><div class="cap" id="cap"></div>
+    </div>
+  </div>
+
+  <!-- 5 cubaan terkini murid -->
+  <section class="card" id="recentSection">
+    <div class="row">
+      <h2>Your recent attempts</h2>
+      <span class="cap">Last 5 answers saved in SQLite</span>
+    </div>
+    <div id="recentList"><p class="empty">No attempts yet. Try a question above to see your history here.</p></div>
+  </section>
+</div>
+
+<!-- paparan dashboard cikgu -->
+<div id="v-teacher" hidden>
+  <div class="pagehead">
+    <div class="row" style="margin-bottom:0">
+      <h1>Teacher dashboard</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost sm" id="jumpDb" type="button">Database tables</button>
+        <a class="btn sm" href="/api/teacher/export.csv" download="mathmentor_class_report.csv">Download CSV</a>
+        <button class="btn pri sm" id="refreshDash" type="button">Refresh data</button>
+      </div>
+    </div>
+    <p>Live answers from the SQLite database appear here in real time. Use the charts and review queue to spot which mistakes to re-teach.</p>
+  </div>
+  <div id="teacherNotice" class="alert" hidden></div>
+  <div class="sum" id="sum"></div>
+
+  <div class="charts-grid">
+    <section class="card" style="margin-top:0">
+      <div class="row"><h2>Most common mistakes</h2><span class="cap">Interactive rule chart</span></div>
+      <div class="chart-wrap"><canvas id="mistakeChart" aria-label="Most common mistakes bar chart"></canvas></div>
+      <p class="cap" id="mistakeSummary" style="margin-top:8px;font-size:12.5px"></p>
+    </section>
+    <section class="card" style="margin-top:0">
+      <div class="row"><h2>Accuracy by operation</h2><span class="cap">% correct per topic</span></div>
+      <div class="chart-wrap"><canvas id="opChart" aria-label="Accuracy by operation chart"></canvas></div>
+      <p class="cap" id="opSummary" style="margin-top:8px;font-size:12.5px"></p>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="row">
+      <h2>Class progress</h2>
+      <input class="searchbox" id="studentFilter" type="search" placeholder="Filter student name..." aria-label="Filter student name">
+    </div>
+    <div class="wide"><table><thead><tr><th>Student</th><th>Level</th><th>Tried</th><th>Correct</th><th>Accuracy</th><th>Most common mistake</th></tr></thead><tbody id="cls"></tbody></table></div>
+  </section>
+
+  <section class="card"><div class="row"><h2>Answers to review</h2><span class="cap">Answers no IF–THEN rule could explain</span></div><div id="log"></div></section>
+
+  <!-- paparan jadual database SQLite -->
+  <section class="card" id="dbSection">
+    <div class="row">
+      <h2>Database viewer (<span id="dbFileName">mathmentor.db</span>)</h2>
+      <input class="searchbox" id="dbSearch" type="search" placeholder="Search table rows..." aria-label="Search database rows">
+    </div>
+    <div class="dbtabs" role="tablist">
+      <button type="button" class="dbtab" data-dbtab="users" aria-selected="true">users <span class="dbcnt" id="dbCntUsers">0</span></button>
+      <button type="button" class="dbtab" data-dbtab="attempts" aria-selected="false">attempts <span class="dbcnt" id="dbCntAttempts">0</span></button>
+    </div>
+    <div class="dbmeta" id="dbMeta">Loading SQLite tables...</div>
+    <div class="dbscroll" id="dbTableWrap"></div>
+    <p class="cap" id="dbFoot" style="margin-top:8px;font-size:13px"></p>
+  </section>
+
+  <section class="card"><div class="row"><h2>Latest inference trace</h2><span class="cap" id="traceMeta">Rules tested for the last answer, in order</span></div><ul class="kb" id="trace"><li class="skip">No attempts recorded yet.</li></ul></section>
+  <section class="card"><h2>Knowledge base rules (knowledge_base.py)</h2><ul class="kb" id="kbl"></ul></section>
+  <section class="card"><h2>How the system works</h2>
+    <ol class="steps">
+      <li><b>Student input</b>The student logs in, works the problem in columns, and submits an answer.</li>
+      <li><b>Column checking</b>The Python inference engine compares it with the formal correct answer.</li>
+      <li><b>Rule matching</b>If wrong, IF–THEN rules from <code>knowledge_base.py</code> are tested one by one.</li>
+      <li><b>Friendly explanation</b>A matched rule explains the mistake step by step; unknown patterns are logged in SQLite for the teacher.</li>
+      <li><b>Visual output</b>Base-10 blocks show the correct answer visually.</li>
+    </ol></section>
+</div>
+
+<!-- paparan ahli kumpulan -->
+<div id="v-team" hidden>
+  <div class="pagehead"><h1>Meet the team</h1></div>
+  <div class="people" id="people"></div>
+  <section class="card" style="margin-top:22px"><h2>Project</h2><p>The Primary School Math Tutoring Expert System (MathMentor) helps young learners find and fix mistakes in addition, subtraction, multiplication, and long division using a Python Knowledge Base, Forward-Chaining Inference Engine, Explanation Facility, and SQLite database. Prepared for Shaifizat binti Murad @ Mansor (ISP543, Group KCS2594B).</p></section>
+</div>
+</main>
+<footer>MathMentor · ISP543 Knowledge-Based System · Powered by Python, Flask &amp; SQLite</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let currentUser=null,userStats={tried:0,right:0,streak:0},recentAttempts=[];
+let op='+',lv=1,a=27,b=15,nextRoute=null;
+let cachedClassRows=[],mistakeChartObj=null,opChartObj=null,lastDashboardData=null;
+let cachedDbData=null,activeDbTab='users';
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const BADGES=[['+',3,'Sum Starter'],['×',6,'Product Pro'],['π',10,'Pi Champion']];
+const PV_LABELS=['Ones','Tens','Hun','Th','TTh'];
+const PV_FULL=['Ones','Tens','Hundreds','Thousands','Ten Thousands'];
+
+const SUN_SVG=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+const MOON_SVG=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+
+function isDarkTheme(){
+  const t=document.documentElement.dataset.theme;
+  if(t==='dark')return true;
+  if(t==='light')return false;
+  return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function applyTheme(mode){
+  if(mode==='light'||mode==='dark'){
+    document.documentElement.dataset.theme=mode;
+    localStorage.setItem('mathmentor-theme',mode);
+  }
+  const dark=isDarkTheme();
+  $('themeToggle').innerHTML=dark?SUN_SVG:MOON_SVG;
+  $('themeToggle').title=dark?'Switch to Light Mode':'Switch to Dark Mode';
+  if(lastDashboardData&&!$('v-teacher').hidden){
+    renderTeacherCharts(lastDashboardData);
+  }
+}
+
+$('themeToggle').onclick=()=>applyTheme(isDarkTheme()?'light':'dark');
+applyTheme(localStorage.getItem('mathmentor-theme')||'');
+
+async function api(url,options={}){
+  const opts={headers:{'Content-Type':'application/json'},...options};
+  const res=await fetch(url,opts);
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error||'Request failed');
+  return data;
+}
+
+function updateUserBar(){
+  const bar=$('userbar');
+  if(currentUser){
+    const roleLabel=currentUser.role==='teacher'?'Teacher':'Student';
+    bar.innerHTML=`<span class="userpill">${currentUser.full_name} (${roleLabel})</span><button class="navbtn" id="logoutBtn" type="button">Log out</button>`;
+    $('logoutBtn').onclick=async()=>{
+      await api('/api/logout',{method:'POST'});
+      currentUser=null;userStats={tried:0,right:0,streak:0};recentAttempts=[];nextRoute=null;
+      $('board').innerHTML='';$('loginForm').reset();$('regForm').reset();
+      updateUserBar();location.hash='';route();
+    };
+  }else{
+    bar.innerHTML=`<a class="navbtn" href="#login">Log in</a><a class="navbtn pri" href="#signup">Sign up</a>`;
+  }
+}
+
+function renderStats(){
+  const right=userStats.right||0,streak=userStats.streak||0;
+  $('stars').textContent=right;$('streak').textContent=streak;
+  $('badges').innerHTML=BADGES.map(x=>`<span class="badge${right>=x[1]?' on':''}" title="${x[2]} (${x[1]} stars)">${x[0]}</span>`).join('');
+  const nx=BADGES.find(x=>right<x[1]);
+  $('progtxt').textContent=nx?`${nx[1]-right} more ${nx[1]-right>1?'stars':'star'} to win “${nx[2]}”`:'You won every badge!';
+  $('progbar').style.width=nx?Math.round(right/nx[1]*100)+'%':'100%';
+}
+
+function renderRecent(){
+  const box=$('recentList');
+  if(!recentAttempts||!recentAttempts.length){
+    box.innerHTML='<p class="empty">No attempts yet. Try a question above to see your history here.</p>';
+    return;
+  }
+  box.innerHTML=`<div class="recent-list">${recentAttempts.map(item=>{
+    const badge=item.is_correct
+      ?'<span class="rbadge ok">Correct</span>'
+      :item.rule_id
+        ?`<span class="rbadge fix" title="${item.rule_name}">Rule ${item.rule_id}</span>`
+        :'<span class="rbadge rev">For teacher</span>';
+    return `<div class="recent-item"><div class="rq">${item.question} = ${item.student_answer}</div><div class="rmeta">${badge}<span class="cap">${item.time}</span></div></div>`;
+  }).join('')}</div>`;
+}
+
+function calcExpectedCols(){
+  const la=String(Math.abs(a)).length,lb=String(Math.abs(b)).length;
+  let lc=la;
+  if(op==='+')lc=String(a+b).length;
+  else if(op==='-')lc=String(Math.max(0,a-b)).length;
+  else if(op==='×')lc=String(a*b).length;
+  let cols=Math.max(la,lb,lc);
+  if((op==='+'||op==='×')&&lc===Math.max(la,lb)&&cols<4)cols+=1;
+  return cols;
+}
+
+function drawBoard(autoFocus=true){
+  const board=$('board');
+  $('custOp').textContent=op;
+  $('custA').value=a;$('custB').value=b;
+
+  if(op==='÷'){
+    const aDigs=String(Math.abs(a)).split('');
+    const cols=aDigs.length;
+    let qCells='';
+    for(let i=0;i<cols;i++){
+      const pIdx=cols-1-i;
+      qCells+=`<input class="abox" data-ans-col="${pIdx}" inputmode="numeric" maxlength="1" aria-label="Quotient ${PV_FULL[pIdx]||'digit'}">`;
+    }
+    const dCells=aDigs.map(d=>`<span class="dig">${d}</span>`).join('');
+    board.innerHTML=`
+      <div class="divwrap">
+        <div class="divgrid" style="grid-template-columns:auto repeat(${cols},clamp(48px,11vw,58px))">
+          <span></span>${qCells}
+          <span class="divdsr">${b}</span>
+          <div class="divroof" style="grid-template-columns:repeat(${cols},clamp(48px,11vw,58px))">${dCells}</div>
+        </div>
+      </div>`;
+    $('hintline').textContent=`How many times does ${b} go into ${a}? Type the quotient digits in the boxes on top of the house.`;
+    wireBoardInputs('ltr',autoFocus);
+    return;
+  }
+
+  const cols=calcExpectedCols();
+  const aStr=String(Math.abs(a)).padStart(cols,' ');
+  const bStr=String(Math.abs(b)).padStart(cols,' ');
+  const isSub=op==='-';
+
+  let pvRow='<span></span>';
+  let topWorkRow='<span></span>';
+  let aRow='<span></span>';
+  let bRow=`<span class="opcell">${op}</span>`;
+  let ansRow='<span></span>';
+
+  for(let i=0;i<cols;i++){
+    const pIdx=cols-1-i;
+    const pvShort=PV_LABELS[pIdx]||'';
+    const pvName=PV_FULL[pIdx]||`Column ${pIdx}`;
+    const da=aStr[i],db=bStr[i];
+
+    pvRow+=`<span class="pv${pIdx===0?' ones':''}" title="${pvName}">${pvShort}</span>`;
+
+    if(isSub){
+      if(da!==' '){
+        topWorkRow+=`<input class="cbox borrow" data-carry-col="${pIdx}" inputmode="numeric" maxlength="2" placeholder="new" title="New value after borrowing (${pvName})" aria-label="Borrow box for ${pvName}">`;
+      }else{
+        topWorkRow+='<span></span>';
+      }
+    }else{
+      if(pIdx>0){
+        topWorkRow+=`<input class="cbox" data-carry-col="${pIdx}" inputmode="numeric" maxlength="${op==='×'?2:1}" placeholder="carry" title="Carry box (${pvName})" aria-label="Carry box for ${pvName}">`;
+      }else{
+        topWorkRow+='<span></span>';
+      }
+    }
+
+    if(isSub&&da!==' '){
+      aRow+=`<button type="button" class="dig topdig" data-cross-col="${pIdx}" aria-pressed="false" title="Click to cross out ${da} when borrowing">${da}</button>`;
+    }else{
+      aRow+=`<span class="dig">${da===' '?'':da}</span>`;
+    }
+
+    bRow+=`<span class="dig">${db===' '?'':db}</span>`;
+
+    const isOptionalLeft=(i===0&&da===' '&&db===' ');
+    ansRow+=`<input class="abox${isOptionalLeft?' opt':''}" data-ans-col="${pIdx}" inputmode="numeric" maxlength="1" aria-label="Answer ${pvName}">`;
+  }
+
+  board.innerHTML=`
+    <div class="colgrid" style="grid-template-columns:34px repeat(${cols},clamp(48px,11vw,58px))">
+      ${pvRow}
+      ${topWorkRow}
+      ${aRow}
+      ${bRow}
+      <div class="divline"></div>
+      ${ansRow}
+    </div>`;
+
+  $('hintline').textContent=isSub
+    ?'Start in the Ones box on the right. Click any top digit to cross it out and write the new borrowed number above it.'
+    :'Start in the Ones box on the right. Put any carry in the dashed box above the next column.';
+
+  wireBoardInputs('rtl',autoFocus);
+}
+
+function wireBoardInputs(dir,autoFocus){
+  const ansBoxes=[...$('board').querySelectorAll('[data-ans-col]')];
+  const carryBoxes=[...$('board').querySelectorAll('[data-carry-col]')];
+  const crossBtns=[...$('board').querySelectorAll('[data-cross-col]')];
+
+  crossBtns.forEach(btn=>{
+    btn.onclick=()=>{
+      const on=btn.classList.toggle('crossed');
+      btn.setAttribute('aria-pressed',String(on));
+      if(on){
+        const cb=$('board').querySelector(`[data-carry-col="${btn.dataset.crossCol}"]`);
+        if(cb)cb.focus();
+      }
+    };
+  });
+
+  carryBoxes.forEach(cb=>{
+    cb.oninput=()=>{
+      cb.value=cb.value.replace(/[^0-9]/g,'');
+      if(op==='-'&&cb.value!==''){
+        const td=$('board').querySelector(`[data-cross-col="${cb.dataset.carryCol}"]`);
+        if(td&&!td.classList.contains('crossed')){
+          td.classList.add('crossed');td.setAttribute('aria-pressed','true');
+        }
+      }
+    };
+    cb.onkeydown=e=>{
+      const col=cb.dataset.carryCol;
+      if(e.key==='Enter'){e.preventDefault();checkAnswer();return}
+      if(e.key==='ArrowDown'){
+        const ab=$('board').querySelector(`[data-ans-col="${col}"]`);
+        if(ab){e.preventDefault();ab.focus()}
+      }else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        const idx=carryBoxes.indexOf(cb);
+        const next=carryBoxes[idx+(e.key==='ArrowLeft'?-1:1)];
+        if(next){e.preventDefault();next.focus()}
+      }
+    };
+  });
+
+  ansBoxes.forEach((box,idx)=>{
+    box.oninput=()=>{
+      const digits=box.value.replace(/[^0-9]/g,'');
+      box.value=digits?digits.slice(-1):'';
+      box.classList.toggle('filled',box.value!=='');
+      if(box.value!==''){
+        const nextIdx=dir==='rtl'?idx-1:idx+1;
+        if(ansBoxes[nextIdx])ansBoxes[nextIdx].focus();
+      }
+    };
+    box.onkeydown=e=>{
+      if(e.key==='Enter'){e.preventDefault();checkAnswer();return}
+      if(e.key==='Backspace'&&box.value===''){
+        const prevIdx=dir==='rtl'?idx+1:idx-1;
+        if(ansBoxes[prevIdx]){e.preventDefault();ansBoxes[prevIdx].focus()}
+      }else if(e.key==='ArrowLeft'&&ansBoxes[idx-1]){
+        e.preventDefault();ansBoxes[idx-1].focus();
+      }else if(e.key==='ArrowRight'&&ansBoxes[idx+1]){
+        e.preventDefault();ansBoxes[idx+1].focus();
+      }else if(e.key==='ArrowUp'){
+        const cb=$('board').querySelector(`[data-carry-col="${box.dataset.ansCol}"]`);
+        if(cb){e.preventDefault();cb.focus()}
+      }
+    };
+  });
+
+  if(autoFocus&&ansBoxes.length){
+    const startBox=dir==='rtl'?ansBoxes[ansBoxes.length-1]:ansBoxes[0];
+    startBox.focus();
+  }
+}
+
+function clearBoardInputs(){
+  $('board').querySelectorAll('[data-ans-col],[data-carry-col]').forEach(el=>{
+    el.value='';el.classList.remove('filled');
+  });
+  $('board').querySelectorAll('[data-cross-col]').forEach(btn=>{
+    btn.classList.remove('crossed');btn.setAttribute('aria-pressed','false');
+  });
+  const ansBoxes=[...$('board').querySelectorAll('[data-ans-col]')];
+  if(ansBoxes.length){
+    const startBox=op==='÷'?ansBoxes[0]:ansBoxes[ansBoxes.length-1];
+    startBox.focus();
+  }
+}
+
+function fillAnswerBoxes(value){
+  clearBoardInputs();
+  const s=String(Math.abs(value));
+  const ansBoxes=[...$('board').querySelectorAll('[data-ans-col]')];
+  for(let i=0;i<s.length;i++){
+    const target=ansBoxes[ansBoxes.length-1-i];
+    if(target){target.value=s[s.length-1-i];target.classList.add('filled')}
+  }
+}
+
+function readBoardSubmission(){
+  const ansBoxes=[...$('board').querySelectorAll('[data-ans-col]')];
+  const vals=ansBoxes.map(b=>b.value.trim());
+  const firstFilled=vals.findIndex(v=>v!=='');
+  if(firstFilled===-1){
+    return {error:'Type your digits into the answer boxes first, starting from the Ones column on the right.'};
+  }
+  const activeSlice=vals.slice(firstFilled);
+  if(activeSlice.some(v=>v==='')){
+    return {error:'Don’t leave an empty box in the middle of your answer.'};
+  }
+  const studentAnswer=parseInt(activeSlice.join(''),10);
+  const carries={};
+  $('board').querySelectorAll('[data-carry-col]').forEach(cb=>{
+    if(cb.value.trim()!=='')carries[cb.dataset.carryCol]=cb.value.trim();
+  });
+  const crossed=[];
+  $('board').querySelectorAll('[data-cross-col].crossed').forEach(btn=>{
+    crossed.push(parseInt(btn.dataset.crossCol,10));
+  });
+  return {studentAnswer,workings:{carries,crossed}};
+}
+
+function setFb(kind,title,html,ruleBadge=null,steps=null,trace=null){
+  const f=$('fb');
+  f.className='fb '+(kind==='idle'?'':kind);
+  const badgeHtml=ruleBadge?`<span class="rulepill">Rule ${ruleBadge.id} · ${ruleBadge.name}</span>`:'';
+  let actionsHtml='';
+  if(kind==='ok'){
+    actionsHtml=`<div class="fb-actions"><button type="button" class="btn sm" data-fb-next>Next question →</button></div>`;
+  }else if(kind==='fix'||kind==='review'){
+    actionsHtml=`<div class="fb-actions"><button type="button" class="btn pri sm" data-fb-retry>Try again</button><button type="button" class="btn ghost sm" data-fb-next>Next question →</button></div>`;
+  }
+  let drawersHtml='';
+  if((steps&&steps.length)||(trace&&trace.length)){
+    const stepsDrawer=(steps&&steps.length)
+      ?`<details class="drawer"${kind==='fix'||kind==='review'?' open':''}><summary>Show step-by-step working</summary><ol class="steplist">${steps.map(st=>`<li>${st}</li>`).join('')}</ol></details>`
+      :'';
+    const traceDrawer=(trace&&trace.length)
+      ?`<details class="drawer"><summary>How did MathMentor know? (Rule &amp; trace)</summary><ul class="minitrace">${trace.map(t=>`<li class="${t.status}"><code>${t.code}</code>${t.text}</li>`).join('')}</ul></details>`
+      :'';
+    drawersHtml=`<div class="drawers">${stepsDrawer}${traceDrawer}</div>`;
+  }
+  f.innerHTML=`${badgeHtml}<b class="t">${title}</b><p>${html}</p>${actionsHtml}${drawersHtml}`;
+  const nextBtn=f.querySelector('[data-fb-next]');
+  if(nextBtn)nextBtn.onclick=()=>fetchQuestion(false);
+  const retryBtn=f.querySelector('[data-fb-retry]');
+  if(retryBtn)retryBtn.onclick=()=>{clearBoardInputs();};
+  f.classList.add('pop');setTimeout(()=>f.classList.remove('pop'),500);
+}
+
+function buildRegroupVisual(rg){
+  if(!rg)return '';
+  const tenCubes=`<span class="bundle"><span class="bundle-cubes">${'<span class="cube"></span>'.repeat(10)}</span></span>`;
+  const tenCubesGold=`<span class="bundle gold"><span class="bundle-cubes">${'<span class="cube"></span>'.repeat(10)}</span></span>`;
+  const tenRods=`<span class="bundle gold" style="gap:2px">${'<span class="rod" style="height:36px;width:7px"></span>'.repeat(10)}</span>`;
+  const leftExtra=rg.leftover?`<span class="cubes" style="grid-template-columns:repeat(3,11px);gap:3px">${'<span class="cube"></span>'.repeat(Math.min(9,rg.leftover))}</span>`:'';
+  let flow='';
+
+  if(rg.mode==='carry_ones'){
+    flow=`
+      <div class="regroup-side"><div style="display:flex;align-items:center;gap:6px">${tenCubes}${leftExtra}</div><small>${rg.left_label}</small></div>
+      <span class="regroup-arrow">↓</span>
+      <div class="regroup-side"><div style="display:flex;align-items:center;gap:8px"><span class="rod carried"></span>${leftExtra}</div><small>${rg.right_label}</small></div>`;
+  }else if(rg.mode==='carry_tens'){
+    flow=`
+      <div class="regroup-side">${tenRods}<small>${rg.left_label}</small></div>
+      <span class="regroup-arrow">↓</span>
+      <div class="regroup-side"><span class="flat carried"></span><small>${rg.right_label}</small></div>`;
+  }else if(rg.mode==='carry_both'){
+    flow=`
+      <div class="regroup-side"><div style="display:flex;align-items:center;gap:6px">${tenCubes}<span class="regroup-arrow" style="font-size:16px">→</span><span class="rod carried" style="height:38px"></span></div><small>${rg.left_label}</small></div>
+      <div class="regroup-side"><div style="display:flex;align-items:center;gap:6px">${tenRods}<span class="regroup-arrow" style="font-size:16px">→</span><span class="flat carried" style="width:38px;height:38px"></span></div><small>${rg.right_label}</small></div>`;
+  }else if(rg.mode==='borrow_tens'){
+    flow=`
+      <div class="regroup-side"><span class="rod ghost-blk"></span><small>${rg.left_label}</small></div>
+      <span class="regroup-arrow">↓</span>
+      <div class="regroup-side"><div style="display:flex;align-items:center;gap:6px">${tenCubesGold}${leftExtra}</div><small>${rg.right_label}</small></div>`;
+  }else if(rg.mode==='borrow_hundreds'){
+    flow=`
+      <div class="regroup-side"><span class="flat ghost-blk"></span><small>${rg.left_label}</small></div>
+      <span class="regroup-arrow">↓</span>
+      <div class="regroup-side">${tenRods}<small>${rg.right_label}</small></div>`;
+  }else if(rg.mode==='carry_mult'){
+    const cCount=Math.max(1,Math.min(8,rg.carry_count||1));
+    flow=`
+      <div class="regroup-side"><span class="bundle"><b style="font:700 15px Fredoka,monospace;color:var(--coral)">${rg.left_label}</b></span><small>Ones product</small></div>
+      <span class="regroup-arrow">↓</span>
+      <div class="regroup-side"><div style="display:flex;align-items:center;gap:5px">${'<span class="rod carried" style="height:40px"></span>'.repeat(cCount)}${leftExtra}</div><small>${rg.right_label}</small></div>`;
+  }else if(rg.mode==='align_ones'){
+    flow=`
+      <div class="regroup-side"><div style="display:flex;align-items:center;gap:6px">${leftExtra||'<span class="cube"></span>'}</div><small>${rg.left_label}</small></div>
+      <span class="regroup-arrow">↓</span>
+      <div class="regroup-side"><span class="bundle gold"><b style="font:700 15px Fredoka,monospace;color:var(--ink)">${rg.right_label}</b></span></div>`;
+  }
+  if(!flow)return '';
+  return `<div class="regroup-card"><div class="regroup-title">Visual Regrouping · ${rg.title}</div><div class="regroup-flow">${flow}</div></div>`;
+}
+
+function renderBlocks(b10){
+  if(!b10){$('blocks').innerHTML='';$('cap').textContent='';return}
+  const {hundreds:h,tens:t,ones:o,expanded,caption,highlight={},regroup=null}=b10;
+  const cH=Math.min(h,highlight.carried_hundreds||0);
+  const cT=Math.min(t,highlight.carried_tens||0);
+  const gH=highlight.ghost_hundreds||0;
+  const gT=highlight.ghost_tens||0;
+
+  const hShapes='<div class="flat"></div>'.repeat(Math.max(0,h-cH))
+    +'<div class="flat carried" title="Carried hundred"></div>'.repeat(cH)
+    +'<div class="flat ghost-blk" title="Borrowed hundred (crossed out)"></div>'.repeat(gH);
+  const tShapes='<div class="rod"></div>'.repeat(Math.max(0,t-cT))
+    +'<div class="rod carried" title="Carried ten"></div>'.repeat(cT)
+    +'<div class="rod ghost-blk" title="Borrowed ten (crossed out)"></div>'.repeat(gT);
+  const oShapes=o?`<div class="cubes">${'<div class="cube"></div>'.repeat(o)}</div>`:'';
+
+  const hTag=cH?'<span class="pv-tag">+1 carry</span>':(gH?'<span class="pv-tag">−1 borrow</span>':'');
+  const tTag=cT?'<span class="pv-tag">+1 carry</span>':(gT?'<span class="pv-tag">−1 borrow</span>':'');
+
+  $('blocks').innerHTML=`
+    ${buildRegroupVisual(regroup)}
+    <div class="pv-mat">
+      <div class="pv-col h">
+        <div class="pv-col-head"><b>Hundreds</b><span>100</span></div>
+        <div class="pv-shapes">${hShapes||'<span class="cap">0</span>'}</div>
+        <div class="pv-math"><span>${h} × 100 = ${h*100}</span>${hTag}</div>
+      </div>
+      <div class="pv-col t">
+        <div class="pv-col-head"><b>Tens</b><span>10</span></div>
+        <div class="pv-shapes">${tShapes||'<span class="cap">0</span>'}</div>
+        <div class="pv-math"><span>${t} × 10 = ${t*10}</span>${tTag}</div>
+      </div>
+      <div class="pv-col o">
+        <div class="pv-col-head"><b>Ones</b><span>1</span></div>
+        <div class="pv-shapes">${oShapes||'<span class="cap">0</span>'}</div>
+        <div class="pv-math"><span>${o} × 1 = ${o}</span></div>
+      </div>
+    </div>
+    <div class="b10-expanded">Place value: ${expanded}</div>`;
+  $('cap').textContent=caption;
+}
+
+async function fetchQuestion(forceMistake=false){
+  try{
+    const q=await api('/api/question',{method:'POST',body:JSON.stringify({op,level:lv,force_mistake:forceMistake})});
+    a=q.a;b=q.b;
+    drawBoard(!forceMistake);
+    setFb('idle','Ready when you are!','Fill in the digit boxes on the board and press Check it. If it isn’t right, I’ll help you step by step.');
+    renderBlocks(null);
+    if(forceMistake&&q.suggested_mistake!==null){
+      fillAnswerBoxes(q.suggested_mistake);
+      await checkAnswer();
+    }
+  }catch(e){
+    setFb('review','Could not load question',e.message);
+  }
+}
+
+async function checkAnswer(){
+  const sub=readBoardSubmission();
+  if(sub.error){setFb('idle','Fill in the boxes first',sub.error);return}
+  try{
+    const data=await api('/api/check',{
+      method:'POST',
+      body:JSON.stringify({op,level:lv,a,b,student_answer:sub.studentAnswer,workings:sub.workings})
+    });
+    const r=data.result;
+    userStats=data.stats;
+    recentAttempts=data.recent||[];
+    renderStats();
+    renderRecent();
+    setFb(r.feedback_kind,r.feedback_title,r.feedback_html,r.matched_rule,r.steps,r.trace);
+    renderBlocks(r.base10);
+  }catch(e){
+    setFb('review','Could not check answer',e.message);
+  }
+}
+
+const li=(c,code,txt)=>`<li class="${c}"><code>${code}</code>${txt}</li>`;
+
+async function loadRules(){
+  try{
+    const data=await api('/api/rules');
+    $('kbl').innerHTML=data.rules.map(r=>li('',r.id,`<b>${r.name}</b> (${r.ops.join(', ')}). IF ${r.condition}`)).join('');
+  }catch(e){}
+}
+
+function renderClassRows(filterText=''){
+  const q=filterText.trim().toLowerCase();
+  const rows=q?cachedClassRows.filter(c=>c.full_name.toLowerCase().includes(q)||c.username.toLowerCase().includes(q)):cachedClassRows;
+  if(!rows.length){
+    $('cls').innerHTML='<tr><td colspan="6" class="empty">No matching students found.</td></tr>';
+    return;
+  }
+  $('cls').innerHTML=rows.map(c=>{
+    const acc=c.tried?Math.round((c.right/c.tried)*100)+'%':'—';
+    return `<tr><td><b>${c.full_name}</b> <span class="cap">(${c.username})</span></td><td>${c.level}</td><td>${c.tried}</td><td>${c.right}</td><td><b>${acc}</b></td><td>${c.top_mistake}</td></tr>`;
+  }).join('');
+}
+
+function renderTeacherCharts(d){
+  const dark=isDarkTheme();
+  const textCol=dark?'#eaf1ff':'#1c2b4a';
+  const muteCol=dark?'#9db0d3':'#5d6f8f';
+  const gridCol=dark?'#2a3d62':'#d9e5f5';
+  const tipBg=dark?'#0f1a2e':'#1c2b4a';
+
+  if(mistakeChartObj){mistakeChartObj.destroy();mistakeChartObj=null;}
+  if(opChartObj){opChartObj.destroy();opChartObj=null;}
+
+  const bars=d.mistake_bars||[];
+  $('mistakeSummary').textContent=bars.length
+    ?'Counts: '+bars.map(b=>`${b.rule_id} (${b.count})`).join(' · ')
+    :'No diagnosed mistakes recorded yet.';
+
+  const ops=d.operation_accuracy||[];
+  $('opSummary').textContent=ops.map(o=>`${o.op} ${o.accuracy}% (${o.right}/${o.tried})`).join(' · ');
+
+  if(typeof Chart==='undefined')return;
+
+  if(bars.length){
+    const shortLabel=b=>{
+      const full=`${b.rule_id} · ${b.name}`;
+      return full.length>26?full.slice(0,24)+'…':full;
+    };
+    mistakeChartObj=new Chart($('mistakeChart'),{
+      type:'bar',
+      data:{
+        labels:bars.map(shortLabel),
+        datasets:[{
+          label:'Mistakes',
+          data:bars.map(b=>b.count),
+          backgroundColor:dark?'#ff907d':'#ff6f59',
+          hoverBackgroundColor:dark?'#6aa8ff':'#2f80ed',
+          borderRadius:8,
+          barThickness:20
+        }]
+      },
+      options:{
+        indexAxis:'y',
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{
+          legend:{display:false},
+          tooltip:{
+            backgroundColor:tipBg,
+            callbacks:{
+              title:items=>`${bars[items[0].dataIndex].rule_id} · ${bars[items[0].dataIndex].name}`,
+              label:ctx=>` ${ctx.parsed.x} student mistakes`
+            }
+          }
+        },
+        scales:{
+          x:{beginAtZero:true,ticks:{stepSize:1,color:muteCol},grid:{color:gridCol}},
+          y:{ticks:{color:textCol,font:{family:'Nunito',weight:'700',size:12}},grid:{display:false}}
+        }
+      }
+    });
+  }
+
+  opChartObj=new Chart($('opChart'),{
+    type:'bar',
+    data:{
+      labels:ops.map(o=>o.op),
+      datasets:[{
+        label:'Accuracy %',
+        data:ops.map(o=>o.accuracy),
+        backgroundColor:[dark?'#6aa8ff':'#2f80ed',dark?'#ffd04f':'#ffc93c',dark?'#4fd69a':'#22b573',dark?'#ff907d':'#ff6f59'],
+        borderRadius:10,
+        barThickness:34
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          backgroundColor:tipBg,
+          callbacks:{
+            title:items=>ops[items[0].dataIndex].label,
+            label:ctx=>{
+              const o=ops[ctx.dataIndex];
+              return ` ${o.accuracy}% (${o.right}/${o.tried} correct)`;
+            }
+          }
+        }
+      },
+      scales:{
+        y:{beginAtZero:true,max:100,ticks:{color:muteCol,callback:v=>v+'%'},grid:{color:gridCol}},
+        x:{ticks:{color:textCol,font:{family:'Fredoka',weight:'700',size:18}},grid:{display:false}}
+      }
+    }
+  });
+}
+
+async function loadTeacherDashboard(){
+  $('teacherNotice').hidden=true;
+  try{
+    const [d,dbSnap]=await Promise.all([
+      api('/api/teacher/dashboard'),
+      api('/api/teacher/database')
+    ]);
+    lastDashboardData=d;
+    cachedDbData=dbSnap;
+    $('dbFileName').textContent=dbSnap.db_file||'mathmentor.db';
+    $('dbCntUsers').textContent=dbSnap.users.total;
+    $('dbCntAttempts').textContent=dbSnap.attempts.total;
+    renderDbTable();
+    const s=d.summary;
+    $('sum').innerHTML=[
+      [s.tried,'Questions tried'],
+      [s.accuracy+'%','Accuracy'],
+      [s.explained,'Mistakes explained'],
+      [s.to_review,'To review']
+    ].map(x=>`<div class="card"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+
+    renderTeacherCharts(d);
+
+    cachedClassRows=d.class_progress||[];
+    renderClassRows($('studentFilter').value);
+
+    if(d.unknown_log.length){
+      $('log').innerHTML=`<div class="wide"><table><thead><tr><th>Time</th><th>Student</th><th>Question</th><th>Student answer</th><th>Correct</th><th>Teacher action</th></tr></thead><tbody>${d.unknown_log.map(l=>`
+        <tr>
+          <td>${l.time}</td>
+          <td><b>${l.student_name}</b></td>
+          <td>${l.question}</td>
+          <td>${l.student_answer}</td>
+          <td>${l.correct_answer===null?'Undefined':l.correct_answer}</td>
+          <td>${l.reviewed
+            ?`<span class="tagok">Reviewed ✓</span>${l.teacher_note?` <span class="cap">(${l.teacher_note})</span>`:''}`
+            :`<div class="revrow"><input type="text" id="note-${l.id}" placeholder="Optional note"><button class="btn sm" data-rev="${l.id}" type="button">Mark reviewed</button></div>`
+          }</td>
+        </tr>`).join('')}</tbody></table></div>`;
+      document.querySelectorAll('[data-rev]').forEach(btn=>{
+        btn.onclick=async()=>{
+          const id=btn.dataset.rev;
+          const note=$('note-'+id)?.value||'';
+          await api(`/api/teacher/review/${id}`,{method:'POST',body:JSON.stringify({note})});
+          loadTeacherDashboard();
+        };
+      });
+    }else{
+      $('log').innerHTML='<p class="empty">Nothing to review yet. A wrong answer that matches no rule will appear here.</p>';
+    }
+
+    if(d.latest_trace){
+      const lt=d.latest_trace;
+      $('traceMeta').textContent=`${lt.student_name} answered ${lt.question} = ${lt.student_answer}`;
+      $('trace').innerHTML=lt.steps.map(st=>li(st.status,st.code,st.text)).join('');
+    }
+  }catch(e){
+    $('teacherNotice').textContent=e.message;
+    $('teacherNotice').hidden=false;
+  }
+}
+
+$('studentFilter').oninput=e=>renderClassRows(e.target.value);
+
+// papar jadual database SQLite (users / attempts)
+function renderDbTable(){
+  if(!cachedDbData)return;
+  const q=($('dbSearch').value||'').trim().toLowerCase();
+  const isUsers=activeDbTab==='users';
+  const tbl=isUsers?cachedDbData.users:cachedDbData.attempts;
+
+  document.querySelectorAll('[data-dbtab]').forEach(btn=>{
+    btn.setAttribute('aria-selected',String(btn.dataset.dbtab===activeDbTab));
+  });
+
+  const fkBadge=tbl.foreign_key?`<span>Foreign key: <code>${esc(tbl.foreign_key)}</code></span>`:'';
+  $('dbMeta').innerHTML=`<span>Table: <code>${activeDbTab}</code></span><span>Primary key: <code>${esc(tbl.primary_key)}</code></span>${fkBadge}<span>${esc(tbl.description)}</span>`;
+
+  if(isUsers){
+    const rows=q?tbl.rows.filter(r=>`${r.id} ${r.username} ${r.full_name} ${r.role} level ${r.level}`.toLowerCase().includes(q)):tbl.rows;
+    if(!rows.length){
+      $('dbTableWrap').innerHTML='<p class="empty" style="padding:14px">No matching rows in users table.</p>';
+    }else{
+      $('dbTableWrap').innerHTML=`<table><thead><tr><th>id</th><th>username</th><th>full_name</th><th>role</th><th>level</th><th>password_hash</th><th>created_at</th></tr></thead><tbody>${rows.map(r=>`
+        <tr>
+          <td><b>#${r.id}</b></td>
+          <td><code>${esc(r.username)}</code></td>
+          <td><b>${esc(r.full_name)}</b></td>
+          <td><span class="rolepill ${r.role==='teacher'?'teacher':'student'}">${esc(r.role)}</span></td>
+          <td>Level ${r.level}</td>
+          <td><span class="dbcode">${esc(r.password_preview)}</span></td>
+          <td>${esc(r.created_at)}</td>
+        </tr>`).join('')}</tbody></table>`;
+    }
+    $('dbFoot').textContent=`Showing ${rows.length} of ${tbl.total} rows in users table.`;
+  }else{
+    const rows=q?tbl.rows.filter(r=>`${r.id} ${r.student_id} ${r.student_name} ${r.student_username} ${r.question} ${r.matched_rule_id||''} ${r.is_correct?'correct':'wrong'}`.toLowerCase().includes(q)):tbl.rows;
+    if(!rows.length){
+      $('dbTableWrap').innerHTML='<p class="empty" style="padding:14px">No matching rows in attempts table.</p>';
+    }else{
+      $('dbTableWrap').innerHTML=`<table><thead><tr><th>id</th><th>student_id (FK)</th><th>level</th><th>question</th><th>student_ans</th><th>correct_ans</th><th>is_correct</th><th>matched_rule_id</th><th>reviewed</th><th>created_at</th></tr></thead><tbody>${rows.map(r=>{
+        const statusBadge=r.is_correct
+          ?'<span class="rbadge ok">1 · Correct</span>'
+          :'<span class="rbadge rev">0 · Wrong</span>';
+        const ruleCell=r.matched_rule_id
+          ?`<span class="rbadge fix" title="${esc(r.rule_name)}">${esc(r.matched_rule_id)}</span>`
+          :'<span class="cap">—</span>';
+        const revCell=r.reviewed?'<span class="tagok">1 · Yes</span>':'<span class="cap">0 · No</span>';
+        return `<tr>
+          <td><b>#${r.id}</b></td>
+          <td><b>#${r.student_id}</b> · ${esc(r.student_name)} <span class="cap">(${esc(r.student_username)})</span></td>
+          <td>Lv ${r.level}</td>
+          <td><b>${esc(r.question)}</b></td>
+          <td>${r.student_answer}</td>
+          <td>${r.correct_answer===null?'Undefined':r.correct_answer}</td>
+          <td>${statusBadge}</td>
+          <td>${ruleCell}</td>
+          <td>${revCell}</td>
+          <td>${esc(r.created_at)}</td>
+        </tr>`;
+      }).join('')}</tbody></table>`;
+    }
+    $('dbFoot').textContent=`Showing ${rows.length} of ${tbl.total} rows in attempts table (newest first).`;
+  }
+}
+
+document.querySelectorAll('[data-dbtab]').forEach(btn=>{
+  btn.onclick=()=>{activeDbTab=btn.dataset.dbtab;renderDbTable();};
+});
+$('dbSearch').oninput=renderDbTable;
+$('jumpDb').onclick=()=>$('dbSection').scrollIntoView({behavior:'smooth',block:'start'});
+
+// senarai ahli kumpulan
+$('people').innerHTML=[
+  ['Amar Hafiz bin Kamaludin','2026345481','#2f80ed'],
+  ['Zuhaili Zakwan bin Zulhadi','2026128469','#22b573'],
+  ['Muhammad Iqram Aliff bin Ismail','2026116241','#ff8a3d'],
+  ['Muhammad Irfan Muqri bin Abdul Manaf','2026117093','#a05cf0']
+].map(p=>`<div class="card person"><div class="av" style="background:${p[2]}">${p[0][0]}</div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('');
+
+// tab login & borang daftar
+$('tabLogin').onclick=()=>{
+  $('tabLogin').setAttribute('aria-selected','true');$('tabReg').setAttribute('aria-selected','false');
+  $('loginForm').hidden=false;$('regForm').hidden=true;$('authErr').hidden=true;
+  if(!nextRoute)$('loginPrompt').textContent='Sign in with your Student ID or Teacher account.';
+};
+$('tabReg').onclick=()=>{
+  $('tabLogin').setAttribute('aria-selected','false');$('tabReg').setAttribute('aria-selected','true');
+  $('loginForm').hidden=true;$('regForm').hidden=false;$('authErr').hidden=true;
+  $('loginPrompt').textContent='Create your student account to start practising and save your stars.';
+};
+$('goSignup').onclick=()=>$('tabReg').click();
+$('goLogin').onclick=()=>$('tabLogin').click();
+document.querySelectorAll('[data-demo]').forEach(b=>{
+  b.onclick=()=>{
+    const [u,p]=b.dataset.demo.split('|');
+    $('tabLogin').click();$('lUser').value=u;$('lPass').value=p;
+  };
+});
+
+$('loginForm').onsubmit=async e=>{
+  e.preventDefault();$('authErr').hidden=true;
+  try{
+    const data=await api('/api/login',{method:'POST',body:JSON.stringify({username:$('lUser').value,password:$('lPass').value})});
+    currentUser=data.user;userStats=data.stats;recentAttempts=data.recent||[];lv=currentUser.level||1;
+    syncLevelButtons();updateUserBar();renderStats();renderRecent();
+    const target=currentUser.role==='teacher'?(nextRoute==='student'?'student':'teacher'):'student';
+    nextRoute=null;
+    if(target==='student')await fetchQuestion(false);
+    location.hash='#'+target;route();
+  }catch(err){
+    $('authErr').textContent=err.message;$('authErr').hidden=false;
+  }
+};
+
+$('regForm').onsubmit=async e=>{
+  e.preventDefault();$('authErr').hidden=true;
+  try{
+    const data=await api('/api/register',{
+      method:'POST',
+      body:JSON.stringify({full_name:$('rName').value,username:$('rUser').value,password:$('rPass').value,level:+$('rLevel').value})
+    });
+    currentUser=data.user;userStats=data.stats;recentAttempts=data.recent||[];lv=currentUser.level||1;
+    syncLevelButtons();updateUserBar();renderStats();renderRecent();
+    nextRoute=null;
+    await fetchQuestion(false);
+    location.hash='#student';route();
+  }catch(err){
+    $('authErr').textContent=err.message;$('authErr').hidden=false;
+  }
+};
+
+function syncLevelButtons(){
+  document.querySelectorAll('[data-lv]').forEach(y=>y.setAttribute('aria-pressed',+y.dataset.lv===lv));
+}
+function syncOpButtons(){
+  document.querySelectorAll('[data-op]').forEach(y=>y.setAttribute('aria-pressed',y.dataset.op===op));
+}
+
+// butang kawalan halaman murid
+document.querySelectorAll('[data-lv]').forEach(x=>x.onclick=()=>{
+  lv=+x.dataset.lv;syncLevelButtons();fetchQuestion(false);
+});
+document.querySelectorAll('[data-op]').forEach(x=>x.onclick=()=>{
+  op=x.dataset.op;syncOpButtons();fetchQuestion(false);
+});
+$('newQ').onclick=()=>fetchQuestion(false);
+$('mistake').onclick=()=>fetchQuestion(true);
+$('toggleCustom').onclick=()=>{
+  $('customBox').hidden=!$('customBox').hidden;
+  $('custOp').textContent=op;$('custA').value=a;$('custB').value=b;
+};
+$('applyCustom').onclick=()=>{
+  const na=parseInt($('custA').value,10),nb=parseInt($('custB').value,10);
+  if(isNaN(na)||isNaN(nb)||na<0||nb<0){setFb('idle','Check your numbers','Please enter non-negative whole numbers.');return}
+  if(op==='÷'&&nb!==0&&(na%nb)!==0){
+    const rem=na%nb,nearest=nb*Math.floor(na/nb);
+    setFb('idle','Use numbers that divide evenly',`<b>${na} ÷ ${nb}</b> leaves a remainder of <b>${rem}</b>. Try <b>${nearest} ÷ ${nb}</b> instead, or use <b>0</b> as the second number to test Rule Z1.`);
+    return;
+  }
+  a=na;b=nb;drawBoard(true);
+  setFb('idle','Custom problem ready!','Fill in the digit boxes on the board and press Check it to test the Expert System rules.');
+  renderBlocks(null);
+};
+document.querySelectorAll('[data-preset]').forEach(btn=>{
+  btn.onclick=()=>{
+    const [pOp,pA,pB,pLv]=btn.dataset.preset.split('|');
+    op=pOp;a=parseInt(pA,10);b=parseInt(pB,10);lv=parseInt(pLv,10);
+    syncOpButtons();syncLevelButtons();
+    drawBoard(true);
+    setFb('idle','Demo preset loaded!','Fill in the digit boxes on the board and press Check it.');
+    renderBlocks(null);
+  };
+});
+$('check').onclick=checkAnswer;
+$('clearBoxes').onclick=clearBoardInputs;
+$('refreshDash').onclick=loadTeacherDashboard;
+
+// tukar halaman & semak login
+function route(){
+  const raw=location.hash.slice(1);
+  const wantSignup=raw==='signup';
+  let v=['student','teacher','team','login'].includes(raw)?raw:(wantSignup?'login':'menu');
+
+  if(wantSignup&&currentUser){
+    v=currentUser.role==='teacher'?'teacher':'student';
+  }
+  if(wantSignup&&!currentUser){
+    $('tabReg').click();
+    $('loginPrompt').textContent='Create your student account to start practising and save your stars.';
+  }else if(raw==='login'&&!currentUser){
+    $('tabLogin').click();
+    $('loginPrompt').textContent='Sign in with your Student ID or Teacher account.';
+  }
+
+  if((v==='student'||v==='teacher')&&!currentUser){
+    nextRoute=v;
+    $('tabLogin').click();
+    $('loginPrompt').textContent=v==='teacher'
+      ?'Sign in with a Teacher account (cikgu / teacher123) to open the dashboard.'
+      :'Sign in with your Student ID (or click Sign up) to start practising.';
+    v='login';
+  }
+  if(v==='teacher'&&currentUser&&currentUser.role!=='teacher'){
+    nextRoute='teacher';
+    $('tabLogin').click();
+    $('loginPrompt').textContent='You are logged in as a Student. Please log in with a Teacher account to view the Teacher Dashboard.';
+    v='login';
+  }
+
+  ['menu','login','student','teacher','team'].forEach(id=>$('v-'+id).hidden=id!==v);
+  document.querySelectorAll('#nav a').forEach((x,i)=>{
+    if(['menu','student','teacher','team'][i]===v)x.setAttribute('aria-current','page');
+    else x.removeAttribute('aria-current');
+  });
+
+  if(v==='student'&&currentUser){
+    $('studentGreet').textContent=`Hi ${currentUser.full_name}, practise maths!`;
+    renderStats();
+    renderRecent();
+    if(!$('board').children.length)drawBoard(true);
+  }
+  if(v==='teacher'&&currentUser&&currentUser.role==='teacher'){
+    loadTeacherDashboard();
+  }
+  window.scrollTo(0,0);
+}
+
+// mula sistem bila page dibuka
+(async function init(){
+  await loadRules();
+  try{
+    const me=await api('/api/me');
+    if(me.authenticated){
+      currentUser=me.user;userStats=me.stats;recentAttempts=me.recent||[];lv=currentUser.level||1;
+      syncLevelButtons();
+    }
+  }catch(e){}
+  updateUserBar();
+  await fetchQuestion(false);
+  addEventListener('hashchange',route);
+  route();
+})();
+</script>
+</body>
+</html>

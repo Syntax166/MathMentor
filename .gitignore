@@ -1,0 +1,15 @@
+# fail venv python & cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# database SQLite lokal (auto cipta semula bila run)
+mathmentor.db
+*.db-journal
+
+# fail tetapan IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
